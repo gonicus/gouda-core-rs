@@ -1896,6 +1896,7 @@ pub enum PresenceState {
     Offline = 1,
     Away = 2,
     Online = 3,
+    OnCall = 4,
 }
 impl PresenceState {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -1908,6 +1909,7 @@ impl PresenceState {
             Self::Offline => "Offline",
             Self::Away => "Away",
             Self::Online => "Online",
+            Self::OnCall => "OnCall",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -1917,6 +1919,7 @@ impl PresenceState {
             "Offline" => Some(Self::Offline),
             "Away" => Some(Self::Away),
             "Online" => Some(Self::Online),
+            "OnCall" => Some(Self::OnCall),
             _ => None,
         }
     }
