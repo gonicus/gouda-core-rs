@@ -197,6 +197,10 @@ impl RoomChangeEventBuilder {
 
         event
     }
+
+    pub fn is_empty(&self) -> bool {
+        *self == RoomChangeEventBuilder::new(self.room_id.clone())
+    }
 }
 
 /// Builder to easily create a `UserChangeEvent` with desired changes.
@@ -256,6 +260,10 @@ impl UserChangeEventBuilder {
             display_name: self.display_name,
             avatar_path: self.avatar_path,
         }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        *self == UserChangeEventBuilder::new(self.user_id.clone())
     }
 }
 
@@ -329,6 +337,10 @@ impl MessageChangeEventBuilder {
         }
 
         event
+    }
+
+    pub fn is_empty(&self) -> bool {
+        *self == MessageChangeEventBuilder::new(self.room_id.clone(), self.message_id.clone())
     }
 }
 
@@ -569,6 +581,15 @@ mod tests {
     }
 
     #[test]
+    fn test_room_change_event_builder_is_empty() {
+        let mut builder = RoomChangeEventBuilder::new("room-id".to_string());
+        assert!(builder.is_empty());
+
+        builder = builder.change_display_name("Test Room".to_string());
+        assert!(!builder.is_empty());
+    }
+
+    #[test]
     fn test_user_change_event_builder_compare_users() {
         let old = User {
             user_id: "user-1".to_owned(),
@@ -695,6 +716,15 @@ mod tests {
     }
 
     #[test]
+    fn test_user_change_event_builder_is_empty() {
+        let mut builder = UserChangeEventBuilder::new("user-id".to_string());
+        assert!(builder.is_empty());
+
+        builder = builder.change_display_name("Test User".to_string());
+        assert!(!builder.is_empty());
+    }
+
+    #[test]
     fn test_message_change_event_builder_to_proto() {
         let builder = MessageChangeEventBuilder {
             room_id: "room-1".to_owned(),
@@ -739,5 +769,14 @@ mod tests {
         let result = builder.to_proto();
 
         assert_eq!(result, expected);
+    }
+
+    #[test]
+    fn test_message_change_event_builder_is_empty() {
+        let mut builder = MessageChangeEventBuilder::new("room-id", "message-id".to_string());
+        assert!(builder.is_empty());
+
+        builder = builder.change_is_pinned(true);
+        assert!(!builder.is_empty());
     }
 }
